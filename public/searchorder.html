@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyTaste</title>
+    <link rel="stylesheet" href="c.css">
+
+    <link href="bootstrap/bootstrap.css" rel="stylesheet">
+    <script src="bootstrap/bootstrap.bundle.min.js"></script>
+</head>
+<body style="background-color: bisque;">
+  <nav class="navbar navbar-expand-sm navbar-dark bg-dark sticky-top w-100">
+    <div class="container-fluid px-0">
+        <a class="navbar-brand" href="index.html"><img src="images/Logo.png" height="50 px" wirdth="50 px"></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="collapsibleNavbar">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="addcategory.html">AddCategory</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="searchcategory.html">SearchCategory</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="updatecategory.html">UpdateCategory</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link"  href="deletecategory.html">DeleteCategory</a>
+          </li>  
+          <li class="nav-item">
+            <a class="nav-link"  href="additem.html">AddItem</a>
+          </li>  
+          <li class="nav-item">
+            <a class="nav-link"  href="SearchItem.html">SearchItem</a>
+          </li> 
+          <li class="nav-item">
+            <a class="nav-link"  href="updateitem.html">UpdateItem</a>
+          </li>  
+          <li class="nav-item">
+            <a class="nav-link"  href="deleteitem.html">DeleteItem</a>
+          </li>  
+          <li class="nav-item">
+            <a class="nav-link"  href="addorder.html">AddOrder</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link"  href="searchorder.html">SearchOrder</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link"  href="updateorder.html">UpdateOrder</a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link"  href="deleteorder.html">DeleteOrder</a>
+            </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+    <div class="container bg-transparent">
+        <h1 class="text-center text-primary">Order Management System</h1>
+        <hr />
+        <h2 class="text-warning">Search an Order</h2>
+        <div class="text-center">
+            <label for="id">Order ID</label>
+            <input name="id" id="eId" type="number">
+        </div><br>
+        <div class="text-center">
+            <button class="btn btn-success" onclick='searchorder()'>searchitem</button>
+        </div>
+        <div class="text-center" id="orderdisplay"></div>
+    </div>
+    <script>
+      
+        function searchorder() {
+            id = document.getElementById('eId').value;
+if(id){ 
+    fetch(`/data/orders/${id}`, {
+      method:"GET"
+   })
+   .then(res => res.json())
+   .then(data => {
+    if (!data.message) {
+        let htmlstring=
+        `
+        <h2 class="card-text">${data.CustomerName}</h2>
+        <h4 class="card-text">${data.ItemID}</h4>
+        <h4 class="card-text">${data.Quantity}</h4>
+        <h4 class="card-title">${data.Total}</h4>
+
+        `
+        document.getElementById('orderdisplay').innerHTML=htmlstring
+    } else {
+        alert(data.message)
+    }
+   })
+   .catch(error => console.error(error));
+} else {
+   alert("Please enter the id!!")
+}
+
+        }
+    </script>
+</body>
+</html>

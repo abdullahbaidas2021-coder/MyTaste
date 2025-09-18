@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appetizers & Beverages</title>
+    <link rel="stylesheet" href="bootstrap/bootstrap.css">
+    <link rel="stylesheet" href="Style.css">
+    <script src="bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="Appetizer&Beverage.js"></script>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-transparent animated-item">
+        <div class="container-fluid">
+            <a class="navbar-brand text-white" href="#">
+                <img src="Image/Logo.png" alt="MY TASTE" width="100px"> MY TASTE
+            </a>
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item" id="Hover"><a class="nav-link text-white" href="Home.html">Home</a></li>
+                <li class="nav-item" id="Hover"><a class="nav-link text-white" href="Burger.html">Burger</a></li>
+                <li class="nav-item" id="Hover"><a class="nav-link active-link text-white" href="Appetizers.html">Appetizer & Beverages</a></li>
+                <li class="nav-item" id="Hover"><a class="nav-link text-white" href="Cart.html">Cart</a></li>
+               
+            </ul>
+        </div>
+    </nav>
+    <h2 class="text-center text-white animated-item"><hr>Appetizer&Beverage</h2>
+
+    <div class="container my-5 bg-transparent p-4 rounded" id="menu">
+        <div class="row">
+          <div class="col-md-6">
+            <h4>Appetizers</h4>
+      
+            <div class="border p-2 mb-3 rounded animated-item bg-transparent">
+                <img src="Image/Shrimp.png" alt="" width="50">
+              <strong>Dynamite Shrimp</strong><br>
+              Crispy fried shrimp with spicy mayo sauce. (1200cal)<br>
+              35 SAR
+              <button class="btn btn-success btn-sm mt-1" onclick="addToCart('Dynamite Shrimp', 35)">+</button>
+            </div>
+      
+            <div class="border p-2 mb-3 rounded animated-item bg-transparent">
+                <img src="Image/Wings.png" alt="" width="50">
+              <strong>Buffalo Wings</strong><br>
+              Fried wings with spicy hot sauce. (750cal)<br>
+              32 SAR
+              <button class="btn btn-success btn-sm mt-1" onclick="addToCart('Buffalo Wings', 32)">+</button>
+            </div>
+      
+            <div class="border p-2 mb-3 rounded animated-item bg-transparent">
+                <img src="Image/Fries.png" alt="" width="50">
+              <strong>French Fries</strong><br>
+              Crispy golden fries. (312cal)<br>
+              12 SAR
+              <button class="btn btn-success btn-sm mt-1" onclick="addToCart('French Fries', 12)">+</button>
+            </div>
+          </div>
+      
+          <div class="col-md-6">
+            <h4>Beverages</h4>
+      
+            <div class="border p-2 mb-3 rounded animated-item bg-transparent">
+                <img src="Image/Soft Drinks.png" alt="" width="50">
+              <strong>Soft Drinks</strong><br>
+              (200-400cal)<br>
+              8 SAR
+              <button class="btn btn-success btn-sm mt-1" onclick="addToCart('Soft Drinks', 8)">+</button>
+            </div>
+      
+            <div class="border p-2 mb-3 rounded animated-item bg-transparent">
+                <img src="Image/Water.png" alt="" width="50">
+              <strong>Water</strong><br>
+              (0cal)<br>
+              2 SAR
+              <button class="btn btn-success btn-sm mt-1" onclick="addToCart('Water', 2)">+</button>
+            </div>
+      
+            <div class="border p-2 mb-3 rounded animated-item bg-transparent">
+                <img src="Image/Orange-juice.png" alt="" width="50">
+              <strong>Orange Juice</strong><br>
+              (111cal)<br>
+              16 SAR
+              <button class="btn btn-success btn-sm mt-1" onclick="addToCart('Orange Juice', 16)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+
+    <div class="container my-4">
+        <label class="form-label text-white">Choose Category:</label>
+        <select class="form-select" id="categorySelect" onchange="filterMenu()">
+            <option value="all" selected>All Items</option>
+            <option value="appetizer">Appetizers Only</option>
+            <option value="beverage">Beverages Only</option>
+        </select>
+    </div>
+
+    <div class="container appetizer filtered-table" style="display: none;">
+        <h4 class="text-white">Appetizers</h4>
+        <table class="table bg-transparent table-bordered text-white">
+            <tr>
+                <td>
+                    <img src="Image/Shrimp.png" alt="" width="50">
+                    <strong>Dynamite Shrimp</strong><br>
+                    crispy fried shrimp coated in a spicy sauce made from mayonnaise, sriracha, lemon juice, and optional honey, garnished with green onions or sesame seeds. (1200cal)<br>
+                    35 SAR
+                    <button type="button" class="btn-transperent" onclick="addToCart('Dynamite Shrimp', 35)">+</button>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <img src="Image/Wings.png" alt="" width="50">
+                    <strong>Buffalo Wings</strong><br>
+                    crispy fried or baked chicken wings tossed in a spicy sauce made from butter, hot sauce, and optional honey or vinegar, usually served with ranch or blue cheese dressing. (750cal)<br>
+                    32 SAR 
+                    <button type="button" class="btn-transperent" onclick="addToCart('Buffalo Wings', 32)">+</button>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <img src="Image/Fries.png" alt="" width="50">
+                    <strong>French Fries</strong><br>
+                    (312cal)<br>
+                    12 SAR
+                    <button type="button" class="btn-transperent" onclick="addToCart('French Fries', 12)">+</button>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="container beverage filtered-table" style="display: none;">
+        <h4 class="text-white">Beverages</h4>
+        <table class="table bg-transparent table-bordered text-white">
+            <tr>
+                <td>
+                    <img src="Image/Soft Drinks.png" alt="" width="50">
+                    <strong>Soft Drinks</strong><br>
+                    (200-400cal)<br>
+                    8 SAR
+                    <button type="button" class="btn-transperent" onclick="addToCart('Soft Drinks', 8)">+</button>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <img src="Image/Water.png" alt="" width="50">
+                    <strong>Water</strong><br>
+                    (0cal)<br>
+                    2 SAR
+                    <button type="button" class="btn-transperent" onclick="addToCart('Water', 2)">+</button>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <img src="Image/Orange-juice.png" alt="" width="50">
+                    <strong>Orange Juice</strong><br>
+                    (111cal)<br>
+                    16 SAR
+                    <button type="button" class="btn-transperent" onclick="addToCart('Orange Juice', 16)">+</button>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+   
+
+    <div class="container mb-5">
+        <h4 class="text-white">Contact Us</h4>
+        <form class="bg-white p-4 rounded">
+          <div class="mb-3">
+            <label class="form-label" style="color: black;"><b>Name</b></label>
+            <input type="text" class="form-control" placeholder="Name">
+          </div>
+          <div class="mb-3">
+            <label class="form-label" style="color: black;"><b>Message</b></label>
+            <textarea class="form-control" placeholder="Messeage"></textarea>
+          </div>
+          <button type="submit" class="btn btn-dark"><a href="Message.html" style="color: white;">Send</a></button>
+        </form>
+      </div>
+    
+    <nav class="d-flex justify-content-center">
+        <ul class="pagination">
+            <li class="page-item"><a class="page-link" href="Home.html">Home</a></li>
+            <li class="page-item"><a class="page-link" href="Burger.html">Burger</a></li>
+            <li class="page-item active"><a class="page-link" href="Appetizers.html">Appetizer&Beverage</a></li>
+            <li class="page-item"><a class="page-link" href="Cart.html">Cart</a></li>
+        </ul>
+    </nav>
+    <br>
+    <p class="text-white">
+      <hr>
+      <b>Contact</b> 📞 <a href="tel:0537517135" class="text-white">0537517135</a>
+    </p>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burger</title>
+    <link rel="stylesheet" href="bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="Style.css">
+  <script src="bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="Burger.js"></script>
+</head>
+<body>
+     <nav class="navbar navbar-expand-lg navbar-light bg-transparent animated-item">
+      <div class="container-fluid">
+          <a class="navbar-brand text-white" href="#">
+            <img src="Image/Logo.png" alt="MY TASTE" width="100px"> MY TASTE
+          </a>
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item" id="Hover"><a class="nav-link text-white" href="Home.html">Home</a></li>
+            <li class="nav-item" id="Hover"><a class="nav-link active-link text-white" href="Burger.html">Burger</a></li>
+            <li class="nav-item" id="Hover"><a class="nav-link text-white" href="Appetizer&Beverage.html">Appetizer&Beverages</a></li>
+            <li class="nav-item" id="Hover"><a class="nav-link text-white" href="Cart.html">Cart</a></li>
+          
+            
+          </ul>
+        </div>
+      </nav>
+      <h2 class="text-center text-white animated-item"><hr>Burger</h2>
+
+      <div class="container bg-transparent p-4 rounded" id="burger">
+        <div class="row">
+          <div class="col-md-6 animated-item">
+            <h4>Beef Burgers</h4>
+      
+            <div class="border p-2 mb-3 rounded animated-item">
+              <img src="Image/b1.png" alt="" width="50">
+              <strong style="color: white;">Cheeseburger</strong><br>
+              Angus Beef, lettuce, tomato, cheese, sauce (980cal)<br>36 SAR
+              <button class="btn btn-success btn-sm mt-1" onclick="addToCart('Cheeseburger', 36)">+</button>
+            </div>
+      
+            <div class="border p-2 mb-3 rounded animated-item bg-transparent">
+              <img src="Image/My Taste Burger.png" alt="" width="50">
+              <strong>My Taste Burger</strong><br>
+              Double Angus Beef, bacon, grilled onion, special sauce (1200cal)<br>43 SAR
+              <button class="btn btn-success btn-sm mt-1" onclick="addToCart('My Taste Burger', 43)">+</button>
+            </div>
+      
+            <div class="border p-2 mb-3 rounded animated-item bg-transparent">
+              <img src="Image/b2.png" alt="" width="50">
+              <strong>Old Fashioned Burger</strong><br>
+              Ground chuck beef, lettuce, pickle, cheese, tomato, sauce (1187cal)<br>41 SAR
+              <button class="btn btn-success btn-sm mt-1" onclick="addToCart('Old Fashioned Burger', 41)">+</button>
+            </div>
+          </div>
+      
+          <div class="col-md-6">
+            <h4>Chicken Burgers</h4>
+      
+            <div class="border p-2 mb-3 rounded animated-item bg-transparent">
+              <img src="Image/c1.png" alt="" width="50">
+              <strong>Crispy Chicken Burger</strong><br>
+              Crispy chicken, cheese, lettuce, smoky mayo (580cal)<br>26 SAR
+              <button class="btn btn-success btn-sm mt-1" onclick="addToCart('Crispy Chicken Burger', 26)">+</button>
+            </div>
+      
+            <div class="border p-2 mb-3 rounded animated-item bg-transparent">
+              <img src="Image/c2.png" alt="" width="50">
+              <strong>Buffalo Chicken Burger</strong><br>
+              Chicken, buffalo sauce, lettuce, cheese (623cal)<br>29 SAR
+              <button class="btn btn-success btn-sm mt-1" onclick="addToCart('Buffalo Chicken Burger', 29)">+</button>
+            </div>
+      
+            <div class="border p-2 mb-3 rounded animated-item bg-transparent">
+              <img src="Image/c3.png" alt="" width="50">
+              <strong>Spicy Chicken Burger</strong><br>
+              Chicken, jalapeno, cheese, mayo, tobacco sauce (680cal)<br>32 SAR
+              <button class="btn btn-success btn-sm mt-1" onclick="addToCart('Spicy Chicken Burger', 32)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    
+<div class="container my-4">
+  <label class="form-label text-white">Choose Category:</label>
+  <select class="form-select" id="categorySelect" onchange="filterMenu()">
+    <option value="none" selected>Select Category</option>
+    <option value="beef">Beef Burgers</option>
+    <option value="chicken">Chicken Burgers</option>
+  </select>
+</div>
+<div class="container beef burger-table" style="display: none;">
+  <h4 class="text-white">Beef Burgers</h4>
+  <table class="table bg-transparent table-bordered text-white">
+    <tr>
+      <td>
+        <img src="Image/b1.png" alt="" width="50">
+        <strong>Cheeseburger</strong><br>Angus Beef, lettuce, tomato, cheese, sauce (980cal)<br>36 SAR
+        <button type="submit" class="btn-success" onclick="addToCart('Cheeseburger', 36)">+</button>
+
+    </td>
+
+    </tr>
+    <tr>
+      <td>
+        <img src="Image/My Taste Burger.png" alt="" width="50">
+        <strong>My Taste Burger</strong><br>Double Angus Beef, bacon, grilled onion, special sauce (1200cal)<br>43 SAR
+        <button type="button" class="btn-success" onclick="addToCart('My Taste Burger', 43)">+</button>  
+      </td>
+        </tr>
+        <tr>
+          <td>
+            <img src="Image/b2.png" alt="" width="50">
+            <strong>Old Fashioned Burger</strong><br>Ground chuck beef, lettuce, pickle, cheese, tomato, sauce (1187cal)<br>41 SAR
+            <button type="button" class="btn-success" onclick="addToCart('Old Fashioned Burger', 41)">+</button>  
+          </td>
+     </tr>
+  </table>
+</div>
+
+<div class="container chicken burger-table" style="display: none;">
+  <h4 class="text-white">Chicken Burgers</h4>
+  <table class="table bg-transparent table-bordered text-white">
+    <tr>
+      <td>
+        <img src="Image/c1.png" alt="" width="50">
+        <strong>Crispy Chicken Burger</strong><br>
+        Crispy fried chicken, lettuce, mayo sauce (850cal)<br>
+        35 SAR
+        <button type="button" class="btn-success" onclick="addToCart('Crispy Chicken Burger', 35)">+</button>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <img src="Image/c2.png" alt="" width="50">
+        <strong>Buffalo Chicken Burger</strong><br>Chicken, buffalo sauce, lettuce, cheese (623cal)<br>29 SAR
+        <button type="button" class="btn-success" onclick="addToCart('Buffalo Chicken Burger', 29)">+</button>  
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <img src="Image/c3.png" alt="" width="50">
+        <strong>Spicy Chicken Burger</strong><br>Chicken, jalapeno, cheese, mayo, tobacco sauce (680cal)<br>32 SAR
+        <button type="button" class="btn-success" onclick="addToCart('Spicy Chicken Burger', 32)">+</button>  
+      </td>
+    </tr>
+  </table>
+</div>
+
+
+
+
+        <div class="container mb-5">
+        <h4 class="text-white">Contact Us</h4>
+        <form class="bg-white p-4 rounded">
+          <div class="mb-3">
+            <label class="form-label" style="color: black;"><b>Name</b></label>
+            <input type="text" class="form-control" placeholder="Name">
+          </div>
+          <div class="mb-3">
+            <label class="form-label" style="color: black;"><b>Message</b></label>
+            <textarea class="form-control" placeholder="Messeage"></textarea>
+          </div>
+          <button type="submit" class="btn btn-dark"><a href="Message.html" style="color: white;">Send</a></button>
+        </form>
+      </div>
+      
+      <nav class="d-flex justify-content-center">
+        <ul class="pagination">
+          <li class="page-item"><a class="page-link" href="Home.html">Home</a></li>
+          <li class="page-item active"><a class="page-link" href="Burger.html">Burger</a></li>
+          <li class="page-item"><a class="page-link" href="Appetizer&Beverage.html">Appetizer</a></li>
+          <li class="page-item"><a class="page-link" href="Cart.html">Cart</a></li>
+
+        </ul>
+      </nav>
+    <br>
+    <p class="text-white">
+      <hr>
+      <b>Contact</b> 📞 <a href="tel:0537517135" class="text-white">0537517135</a>
+    </p>
+    
+    
+    
+        
+
+</body>
+</html>

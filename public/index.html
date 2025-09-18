@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyTaste</title>
+    <link rel="stylesheet" href="c.css">
+
+    <link href="bootstrap/bootstrap.css" rel="stylesheet">
+    <script src="bootstrap/bootstrap.bundle.min.js"></script>
+</head>
+<body style="background-color: bisque;">
+  <nav class="navbar navbar-expand-sm navbar-dark bg-dark sticky-top w-100">
+    <div class="container-fluid px-0">
+            <a class="navbar-brand" href="index.html"><img src="images/Logo.png" height="50 px" wirdth="50 px"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="collapsibleNavbar">
+            <ul class="navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link" href="addcategory.html">AddCategory</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="searchcategory.html">SearchCategory</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="updatecategory.html">UpdateCategory</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link"  href="deletecategory.html">DeleteCategory</a>
+              </li>  
+              <li class="nav-item">
+                <a class="nav-link"  href="additem.html">AddItem</a>
+              </li>  
+              <li class="nav-item">
+                <a class="nav-link"  href="SearchItem.html">SearchItem</a>
+              </li> 
+              <li class="nav-item">
+                <a class="nav-link"  href="updateitem.html">UpdateItem</a>
+              </li>  
+              <li class="nav-item">
+                <a class="nav-link"  href="deleteitem.html">DeleteItem</a>
+              </li>  
+              <li class="nav-item">
+                <a class="nav-link"  href="addorder.html">AddOrder</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link"  href="searchorder.html">SearchOrder</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link"  href="updateorder.html">UpdateOrder</a>
+              </li>
+              <li class="nav-item">
+                  <a class="nav-link"  href="deleteorder.html">DeleteOrder</a>
+                </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+          
+    <div class="container bg-transparent">
+        <h1 class="text-center text-primary">MyTaste Management System</h1>
+        <hr/>
+        <h2 class="text-success">MyTaste</h2>
+        <button class="btn btn-info" onclick="displayCategory()">Display_Category</button><br>
+        <br>
+        <button class="btn btn-info" onclick="displayMenuItem()">Display_MenuItem</button><br>
+        <br>
+        <button class="btn btn-info" onclick="displayOrder()">Display_Order</button>
+
+
+        <table class="table table-bordered bg-info" id="categoriesTable">
+
+        </table>
+        <table class="table table-bordered bg-info" id="itemTable">
+
+        </table>
+
+        <table class="table table-bordered bg-info" id="orderTable">
+
+        </table>
+    </div>
+    
+    <script>
+function displayCategory(){
+ fetch('/data/categories')
+.then(res => res.json())
+.then(data => {
+   htmlstring = `<tr class="bg-info">
+    <th>CategoryID</th>
+    <th>CategoryName</th>
+    </tr>`;
+
+   for(let i in data){ 
+      htmlstring += `<tr class="bg.info">
+         <td>${data[i].CategoryID}</td>
+         <td>${data[i].CategoryName}</td>
+        
+                    </tr>`;
+   }
+   document.getElementById('categoriesTable').innerHTML=htmlstring
+                
+})
+.catch(error => console.error('Error:', error)); 
+
+}
+        
+    </script>
+    <script>
+      function displayMenuItem(){
+      fetch('/data/menuitems')
+.then(res => res.json())
+.then(data => {
+   htmlstring = `<tr class="bg-info">
+    <th>ItemID</th>
+    <th>ItemName</th>
+    <th>Price</th>
+    <th>CategoryID</th>
+
+    </tr>`;
+
+   for(let i in data){ 
+      htmlstring += `<tr class="bg-info">
+         <td>${data[i].ItemID}</td>
+         <td>${data[i].ItemName}</td>
+        <td>${data[i].Price}</td>
+         <td>${data[i].CategoryID}</td>
+
+        
+                    </tr>`;
+   }
+   document.getElementById('itemTable').innerHTML=htmlstring
+                
+})
+.catch(error => console.error('Error:', error)); 
+      }
+    </script>
+
+
+     <script>
+      function displayOrder(){
+  fetch('/data/orders')
+.then(res => res.json())
+.then(data => {
+   htmlstring = `<tr class="bg-info">
+    <th>OrderID</th>
+    <th>Customer_Name</th>
+    <th>ItemID</th>
+    <th>Quantity</th>
+    <th>Total</th>
+
+    </tr>`;
+
+   for(let i in data){ 
+      htmlstring += `<tr class="bg-info">
+          <td>${data[i].OrderID}</td>
+         <td>${data[i].CustomerName}</td>
+         <td>${data[i].ItemID}</td>
+        <td>${data[i].Quantity}</td>
+         <td>${data[i].Total}</td>
+
+        
+                    </tr>`;
+   }
+   document.getElementById('orderTable').innerHTML=htmlstring
+                
+})
+.catch(error => console.error('Error:', error)); 
+      }
+    </script>
+</body>
+</html>
